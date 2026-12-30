@@ -1,0 +1,10 @@
+build/
+build-*/
+build_*/
+cmake-build-*/
+_deps/
+.vs/
+*.user
+*.pdb
+.cache/
+compile_commands.json
