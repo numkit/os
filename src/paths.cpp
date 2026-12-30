@@ -31,6 +31,13 @@ keel::StringRef ltrimSep(keel::StringRef s) noexcept
 
 keel::String joinPathParts(keel::ArrayRef<keel::StringRef> parts, keel::Allocator *mr)
 {
+    char sep = kNativeSep;
+    for (keel::StringRef p : parts) {
+        if (p.find('/') != keel::kInvalidIndex && p.find('\\') == keel::kInvalidIndex) {
+            sep = '/';
+            break;
+        }
+    }
     keel::String out(mr);
     for (keel::StringRef p : parts) {
         if (p.empty()) continue;
@@ -40,7 +47,7 @@ keel::String joinPathParts(keel::ArrayRef<keel::StringRef> parts, keel::Allocato
         }
         while (!out.empty() && detail::isSep(out.back()))
             out.pop_back();
-        out.push_back(kNativeSep);
+        out.push_back(sep);
         out.append(ltrimSep(p));
     }
     return out;
